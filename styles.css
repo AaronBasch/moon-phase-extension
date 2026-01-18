@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0a0f1e;
+    --bg-secondary: #121a2e;
+    --bg-tertiary: #1a2440;
+    --text-primary: #e8e8f0;
+    --text-secondary: #a0a0b8;
+    --accent: #6b7fd4;
+    --accent-glow: rgba(107, 127, 212, 0.3);
+    --border-color: #2a3550;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, #0f1628 50%, var(--bg-primary) 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.6;
+    /* Chrome extension popup dimensions */
+    width: 380px;
+    min-height: 580px;
+}
+
+.dashboard {
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 16px;
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    text-align: center;
+    padding: 12px 0 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dashboard-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+/* Moon Visual Section */
+.moon-visual {
+    text-align: center;
+}
+
+.moon-container {
+    display: inline-block;
+    padding: 15px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, var(--bg-tertiary) 0%, transparent 70%);
+    box-shadow: 0 0 40px var(--accent-glow);
+    margin-bottom: 12px;
+}
+
+#moon-svg {
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(254, 252, 215, 0.3));
+}
+
+.phase-info {
+    padding: 10px 0;
+}
+
+#phase-name {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.illumination {
+    font-size: 1.1rem;
+    color: var(--accent);
+    font-weight: 400;
+}
+
+/* Moon Details Section */
+.moon-details {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.detail-value {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* Date Section */
+.date-section {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.current-date {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.date-picker-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.date-picker-container label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+#date-picker {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#date-picker:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.today-btn {
+    padding: 8px 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.today-btn:hover {
+    background: #5a6ec3;
+}
+
+.today-btn:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.dashboard-footer {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.dashboard-footer p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .dashboard {
+        padding: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    #phase-name {
+        font-size: 1.4rem;
+    }
+
+    .moon-container {
+        padding: 15px;
+    }
+
+    #moon-svg {
+        width: 160px;
+        height: 160px;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .date-picker-container {
+        flex-direction: column;
+    }
+}
+
+/* Dark mode scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}

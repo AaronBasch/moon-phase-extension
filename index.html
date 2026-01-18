@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Phase Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <h1>Moon Phase Dashboard</h1>
+        </header>
+
+        <main class="dashboard-main">
+            <section class="moon-visual">
+                <div class="moon-container">
+                    <svg id="moon-svg" viewBox="0 0 200 200" width="150" height="150">
+                        <defs>
+                            <radialGradient id="moon-gradient" cx="35%" cy="35%">
+                                <stop offset="0%" stop-color="#fefcd7"/>
+                                <stop offset="50%" stop-color="#f5f3ce"/>
+                                <stop offset="100%" stop-color="#d4d2a5"/>
+                            </radialGradient>
+                            <radialGradient id="moon-texture" cx="50%" cy="50%">
+                                <stop offset="0%" stop-color="rgba(0,0,0,0)"/>
+                                <stop offset="70%" stop-color="rgba(0,0,0,0.05)"/>
+                                <stop offset="100%" stop-color="rgba(0,0,0,0.15)"/>
+                            </radialGradient>
+                            <clipPath id="moon-clip">
+                                <circle cx="100" cy="100" r="90"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Moon base -->
+                        <circle cx="100" cy="100" r="90" fill="url(#moon-gradient)"/>
+                        <!-- Moon texture overlay -->
+                        <circle cx="100" cy="100" r="90" fill="url(#moon-texture)"/>
+                        <!-- Shadow overlay (dynamic) -->
+                        <g clip-path="url(#moon-clip)">
+                            <path id="moon-shadow" d="" fill="rgba(10, 15, 30, 0.95)"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="phase-info">
+                    <h2 id="phase-name">Loading...</h2>
+                    <p id="illumination" class="illumination">-- Illuminated</p>
+                </div>
+            </section>
+
+            <section class="moon-details">
+                <div class="detail-item">
+                    <span class="detail-label">Moon Age</span>
+                    <span id="moon-age" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Next Full Moon</span>
+                    <span id="next-full" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Next New Moon</span>
+                    <span id="next-new" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Next First Quarter</span>
+                    <span id="next-first-quarter" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Next Last Quarter</span>
+                    <span id="next-last-quarter" class="detail-value">--</span>
+                </div>
+            </section>
+
+            <section class="date-section">
+                <p id="current-date" class="current-date">Today: --</p>
+                <div class="date-picker-container">
+                    <label for="date-picker">View another date:</label>
+                    <input type="date" id="date-picker">
+                    <button id="today-btn" class="today-btn">Today</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="dashboard-footer">
+            <p>Calculations based on synodic month (29.53 days)</p>
+        </footer>
+    </div>
+
+    <script src="moon.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
